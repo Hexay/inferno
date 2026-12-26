@@ -127,7 +127,7 @@ where
     for (stack, &Counts { first, second }) in stack_counts {
         writeln!(writer, "{} {} {}", stack, first, second)?;
     }
-    Ok(())
+    writer.flush()
 }
 
 // Parse stack and sample count from line.

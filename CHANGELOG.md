@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `inferno-diff-folded` now reports an error if the end of its output cannot be written.
+
 ### Security
 
 ## [0.12.8] - 2026-07-18

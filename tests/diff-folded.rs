@@ -204,3 +204,17 @@ fn diff_folded_cli() {
     let expected = BufReader::new(File::open(expected_file).unwrap());
     compare_results(Cursor::new(output.stdout), expected, expected_file);
 }
+
+#[test]
+#[cfg(target_os = "linux")]
+fn diff_folded_write_error() {
+    let infile = "./tests/data/diff-folded/before.txt";
+    let full = File::create("/dev/full").unwrap();
+    let result = differential::from_files(
+        Options::default(),
+        infile,
+        infile,
+        io::BufWriter::with_capacity(1 << 20, full),
+    );
+    assert!(result.is_err());
+}
